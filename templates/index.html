@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Health Agent</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>BMI Health Agent</h1>
+            <p>Personalized health insights with Nigerian cuisine recommendations</p>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="active" data-tab="formSection">New Assessment</button>
+            <button data-tab="recordsSection">Past Records</button>
+        </div>
+
+        <!-- Form Section -->
+        <div id="formSection" class="tab-content active">
+            <form id="healthForm">
+                <div class="card">
+                    <h2>Personal Information</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" name="age" min="1" max="120" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender" required>
+                                <option value="">Select</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="activity_level">Activity Level</label>
+                            <select id="activity_level" name="activity_level" required>
+                                <option value="">Select</option>
+                                <option value="sedentary">Sedentary</option>
+                                <option value="lightly_active">Lightly Active</option>
+                                <option value="moderately_active">Moderately Active</option>
+                                <option value="very_active">Very Active</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Body Measurements</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="weight_kg">Weight (kg)</label>
+                            <input type="number" id="weight_kg" name="weight_kg" step="0.1" min="20" max="300" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="height_cm">Height (cm)</label>
+                            <input type="number" id="height_cm" name="height_cm" step="0.1" min="50" max="250" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Medical Information</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="blood_sugar">Fasting Blood Sugar (mg/dL)</label>
+                            <input type="number" id="blood_sugar" name="blood_sugar" step="0.1" min="30" max="600" placeholder="Optional">
+                        </div>
+                        <div class="form-group">
+                            <label for="blood_group">Blood Group</label>
+                            <select id="blood_group" name="blood_group">
+                                <option value="">Select (optional)</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="bp_systolic">Blood Pressure - Systolic (mmHg)</label>
+                            <input type="number" id="bp_systolic" name="bp_systolic" min="60" max="250" placeholder="e.g. 120">
+                        </div>
+                        <div class="form-group">
+                            <label for="bp_diastolic">Blood Pressure - Diastolic (mmHg)</label>
+                            <input type="number" id="bp_diastolic" name="bp_diastolic" min="30" max="150" placeholder="e.g. 80">
+                        </div>
+                        <div class="form-group">
+                            <label for="genotype">Genotype</label>
+                            <select id="genotype" name="genotype">
+                                <option value="">Select (optional)</option>
+                                <option value="AA">AA</option>
+                                <option value="AS">AS</option>
+                                <option value="SS">SS</option>
+                                <option value="AC">AC</option>
+                                <option value="SC">SC</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="medications">Current Medications</label>
+                            <input type="text" id="medications" name="medications" placeholder="e.g. Metformin, Lisinopril">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="conditions">Medical Conditions</label>
+                            <input type="text" id="conditions" name="conditions" placeholder="e.g. Hypertension, Diabetes">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn">Get My Health Report</button>
+            </form>
+        </div>
+
+        <!-- Records Section -->
+        <div id="recordsSection" class="tab-content">
+            <div class="card">
+                <h2>Your Past Records</h2>
+                <ul class="records-list" id="recordsList">
+                    <li>Loading...</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Report Section -->
+        <div id="report">
+            <div class="card">
+                <button class="btn btn-secondary" onclick="showForm()" style="margin-top:0;margin-bottom:1rem;">
+                    &larr; New Assessment
+                </button>
+                <h2>Health Report for <span id="reportName"></span></h2>
+                <div class="bmi-display">
+                    <div class="bmi-value" id="bmiValue"></div>
+                    <div class="bmi-category" id="bmiCategory"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Health Risks</h2>
+                <div id="healthRisks"></div>
+            </div>
+
+            <div class="card">
+                <h2>Daily Meal Plan (Nigerian Cuisine)</h2>
+                <span class="calorie-badge" id="calorieTarget"></span>
+                <div class="dietary-notes">
+                    <strong>Dietary Notes:</strong>
+                    <ul id="dietaryNotes"></ul>
+                </div>
+                <div id="mealPlan"></div>
+            </div>
+
+            <div class="card">
+                <h2>Personalized Health Tips</h2>
+                <div id="healthTips"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
